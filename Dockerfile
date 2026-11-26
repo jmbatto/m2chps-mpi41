@@ -99,8 +99,7 @@ RUN python3 -m venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install setuptools --break-system-packages \
-    && pip install mpi4py --break-system-packages --no-cache-dir --force-reinstall \
-    && pip install 2to3
+    && pip install mpi4py --break-system-packages --no-cache-dir --force-reinstall
 USER root
 
 
@@ -112,7 +111,8 @@ USER root
 
 ADD ./mpi4py_benchmarks /home/mpiuser/mpi4py_benchmarks
 RUN chown -R mpiuser:mpiuser /home/mpiuser/mpi4py_benchmarks
-RUN cd /home/mpiuser/mpi4py_benchmarks && 2to3 -w --no-diffs *.py
+RUN cd /home/mpiuser/mpi4py_benchmarks && /usr/bin/2to3 -w --no-diffs *.py
+
 
 
 
