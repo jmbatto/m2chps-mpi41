@@ -100,7 +100,7 @@ RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install setuptools --break-system-packages \
     && pip install mpi4py --break-system-packages --no-cache-dir --force-reinstall \
-    && pip install 2to3
+	&& pip install fissix
 USER root
 
 
@@ -112,7 +112,8 @@ USER root
 
 ADD ./mpi4py_benchmarks /home/mpiuser/mpi4py_benchmarks
 RUN chown -R mpiuser:mpiuser /home/mpiuser/mpi4py_benchmarks
-RUN cd /home/mpiuser/mpi4py_benchmarks && 2to3 -w --no-diffs *.py
+RUN cd /home/mpiuser/mpi4py_benchmarks && python3 -m fissix -w --no-diffs *.py
+
 
 
 
@@ -131,8 +132,7 @@ RUN touch /home/mpiuser/.ssh-source/id_rsa
 # ------------------------------------------------------------
 RUN sed -i s/#UsePrivilegeSeparation.*/UsePrivilegeSeparation\ no/ /etc/ssh/sshd_config
 RUN mkdir -p /home/mpiuser/ssh
-RUN ssh-keygen -q -N "" -t dsa -f /home/mpiuser/ssh/ssh_host_dsa_key \
-	&& ssh-keygen -q -N "" -t rsa -b 4096 -f /home/mpiuser/ssh/ssh_host_rsa_key \
+RUN ssh-keygen -q -N "" -t rsa -b 4096 -f /home/mpiuser/ssh/ssh_host_rsa_key \
 	&& ssh-keygen -q -N "" -t ecdsa -f /home/mpiuser/ssh/ssh_host_ecdsa_key \
 	&& ssh-keygen -q -N "" -t ed25519 -f /home/mpiuser/ssh/ssh_host_ed25519_key
 
